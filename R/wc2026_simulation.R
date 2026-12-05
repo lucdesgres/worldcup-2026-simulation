@@ -114,10 +114,10 @@ teams %>% arrange(desc(strength)) %>%
 
 # =============================================================================
 # 3. POISSON MATCH SIMULATOR
-# lambda = exp(mu + attack_diff) where mu calibrated to ~1.3 goals/team/WC match
+# lambda = exp(mu + 0.3 * strength difference), with a base rate of 1.3 goals/team/match
 # =============================================================================
 
-MU <- log(1.3)  # baseline: ~1.3 expected goals per team per match
+MU <- log(1.3)  # baseline: 1.3 expected goals per team per match
 
 simulate_match <- function(strength_A, strength_B, penalty_model = "luc") {
   # 90 minutes
@@ -433,8 +433,8 @@ p1 <- ggplot(plot_df, aes(x = team, y = prob, fill = model)) +
         plot.title = element_text(face = "bold"),
         panel.grid.minor = element_blank())
 
-ggsave("/home/claude/plot_champion_probs.png", p1, width = 10, height = 7, dpi = 150)
-cat("Saved plot_champion_probs.png\n")
+ggsave("plots/champion_probabilities.png", p1, width = 10, height = 7, dpi = 150)
+cat("Saved plots/champion_probabilities.png\n")
 
 # --- Plot 2: Netherlands & Portugal journey probability ---
 top10 <- names(head(luc_counts, 10))
@@ -472,8 +472,8 @@ p2 <- ggplot(journey_long, aes(x = team, y = prob, fill = stage)) +
         plot.title = element_text(face = "bold"),
         panel.grid.minor = element_blank())
 
-ggsave("/home/claude/plot_journey.png", p2, width = 10, height = 7, dpi = 150)
-cat("Saved plot_journey.png\n")
+ggsave("plots/tournament_journey.png", p2, width = 10, height = 7, dpi = 150)
+cat("Saved plots/tournament_journey.png\n")
 
 # --- Plot 3: Luc vs Phong penalty model difference ---
 diff_df <- data.frame(
@@ -500,7 +500,7 @@ p3 <- ggplot(diff_df, aes(x = team, y = diff, fill = diff > 0)) +
   theme(plot.title = element_text(face = "bold"),
         panel.grid.minor = element_blank())
 
-ggsave("/home/claude/plot_penalty_diff.png", p3, width = 10, height = 7, dpi = 150)
-cat("Saved plot_penalty_diff.png\n")
+ggsave("plots/penalty_model_comparison.png", p3, width = 10, height = 7, dpi = 150)
+cat("Saved plots/penalty_model_comparison.png\n")
 
 cat("\n=== ALL DONE ===\n")
